@@ -24,6 +24,7 @@ fbq('track', 'PageView');
 <img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=2755944948153805&ev=PageView&noscript=1"/>
 </noscript>
+<!-- END META PIXEL -->
 
 <style>
 body {
@@ -94,6 +95,8 @@ h1 {
 }
 
 .telegram-btn {
+  display: block;
+  text-decoration: none;
   background: linear-gradient(45deg, #00c6ff, #0072ff);
   color: #fff;
   font-weight: bold;
@@ -174,11 +177,6 @@ h1 {
     <button class="btn">24/7 Updates</button>
     <button class="btn">Free to Join</button>
 
-    <div class="countdown">
-      Auto joining in <span id="timer">7</span> seconds...<br>
-      If not opened, click below 👇
-    </div>
-
     <div class="telegram-btn" id="joinButton">
       Join Telegram
     </div>
@@ -212,49 +210,24 @@ h1 {
 </div>
 
 <script>
+
+// TELEGRAM CHANNEL LINK
 const TELEGRAM_LINK = "https://t.me/+f5YTSPHLMgo4ODM1";
 
-let timeLeft = 7;
-let hasJoined = false;
-
-const timer = document.getElementById("timer");
 const joinButton = document.getElementById("joinButton");
 
-function joinNow() {
+// INSTANT TELEGRAM OPEN + META LEAD TRACKING
+joinButton.addEventListener("click", function() {
 
-  if (hasJoined) return;
-
-  hasJoined = true;
-
-  clearInterval(countdown);
-
-  joinButton.style.pointerEvents = "none";
-  joinButton.textContent = "Opening Telegram...";
-
-  // Track Lead only once
+  // Track Telegram button click in Meta Pixel
   if (typeof fbq === "function") {
     fbq('track', 'Lead');
   }
 
-  // Give Pixel time to send event
-  setTimeout(function() {
-    window.location.href = TELEGRAM_LINK;
-  }, 1000);
-}
+  // Open Telegram immediately
+  window.open(TELEGRAM_LINK, '_blank');
 
-joinButton.addEventListener("click", joinNow);
-
-const countdown = setInterval(function() {
-
-  timeLeft--;
-
-  timer.textContent = timeLeft;
-
-  if (timeLeft <= 0) {
-    joinNow();
-  }
-
-}, 1000);
+});
 
 </script>
 
